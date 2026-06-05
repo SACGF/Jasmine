@@ -1,0 +1,7 @@
+name: jasminesv
+channels:
+  - bioconda
+  - conda-forge
+dependencies:
+  - openjdk >=11.0.1
+  - irissv >=1.0.4
