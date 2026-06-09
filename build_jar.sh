@@ -4,7 +4,8 @@ else
     BINDIR=$(dirname "$(readlink "$0" || echo "$(echo "$0" | sed -e 's,\\,/,g')")")
 fi
 
-git submodule update $BINDIR/Iris
+echo "BINDIR: ${BINDIR}"
+
 
 irisjar=''
 if [ $# -eq 1 ]
@@ -12,6 +13,7 @@ then
     echo "Iris jar: " $1
     irisjar=$1
 else
+    git submodule update $BINDIR/Iris
     $BINDIR/Iris/build_jar.sh
     irisjar=$BINDIR/Iris/iris.jar
 fi
