@@ -31,9 +31,9 @@ public class AddGenotypes {
 	/*
 	 * To add other FORMAT fields, add their details here and add the logic to initialize them in reformatVariantFormat
 	 */
-	static String[] newFieldNames = {"GT", "IS", "OT", "DV", "DR", "PS", "GQ", "PL"};
-	static String[] newFieldNums = {"1", "1", "1", "1", "1", "1", "1", "G"};
-	static String[] newFieldTypes = {"String", "String", "String", "Integer", "Integer", "Integer", "Integer", "Integer"};
+	static String[] newFieldNames = {"GT", "IS", "OT", "DV", "DR", "PS", "GQ", "PL", "CN"};
+	static String[] newFieldNums = {"1", "1", "1", "1", "1", "1", "1", "G", "1"};
+	static String[] newFieldTypes = {"String", "String", "String", "Integer", "Integer", "Integer", "Integer", "Integer", "Integer"};
 	static String[] newFieldDescs = new String[] {
 			"The genotype of the variant",
 			"Whether or not the variant call was marked as specific due to high read support and length",
@@ -42,7 +42,8 @@ public class AddGenotypes {
 			"The number of reads supporting the reference sequence",
 			"Phase-block, zero if none or not phased",
 			"Genotype quality",
-			"Phred-scaled genotype likelihoods rounded to the closest integer"
+			"Phred-scaled genotype likelihoods rounded to the closest integer",
+			"Estimated copy number status"
 	};
 	
 	/*
@@ -355,6 +356,18 @@ public class AddGenotypes {
 					if(oldPl.length() > 0)
 					{
 						res.sampleFieldValues[j][i] = oldPl;
+					}
+					else
+					{
+						res.sampleFieldValues[j][i] = ".";
+					}
+				}
+				else if(field.equals("CN"))
+				{
+					String oldCn = oldVariant.getValue(j, "CN");
+					if(oldCn.length() > 0)
+					{
+						res.sampleFieldValues[j][i] = oldCn;
 					}
 					else
 					{
